@@ -1,39 +1,32 @@
-<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#F5F5F5">
+    android:padding="24dp">
 
-    <TextView
-        android:id="@+id/txtTitle"
+    <EditText
+        android:id="@+id/edtUser"
+        android:hint="Username"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="📡 Retrofit – JSON API"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#333"
-        android:gravity="center"
-        android:paddingBottom="12dp"/>
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/edtPass"
+        android:hint="Password"
+        android:inputType="textPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
 
     <Button
-        android:id="@+id/btnLoad"
+        android:id="@+id/btnLogin"
+        android:text="Login"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Load Posts"
-        android:backgroundTint="#6200EE"
-        android:textColor="#FFFFFF"/>
+        android:layout_height="wrap_content"/>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="8dp"/>
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:background="#FFFFFF"
-        android:padding="8dp"/>
 </LinearLayout>

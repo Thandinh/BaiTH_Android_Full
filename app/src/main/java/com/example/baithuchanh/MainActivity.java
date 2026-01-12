@@ -1,42 +1,56 @@
 package com.example.baithuchanh;
 
 import android.os.Bundle;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-import com.example.baithuchanh.adapter.PostAdapter;
-import com.example.baithuchanh.api.ApiService;
-import com.example.baithuchanh.api.RetrofitClient;
-import com.example.baithuchanh.model.Post;
-import java.util.List;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
+import com.example.baithuchanh.presenter.LoginPresenter;
+import com.example.baithuchanh.view.LoginView;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements LoginView {
 
-    RecyclerView recyclerView;
+    EditText edtUser, edtPass;
+    Button btnLogin;
+    ProgressBar progressBar;
+
+    LoginPresenter presenter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        recyclerView = findViewById(R.id.recyclerView);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        edtUser = findViewById(R.id.edtUser);
+        edtPass = findViewById(R.id.edtPass);
+        btnLogin = findViewById(R.id.btnLogin);
+        progressBar = findViewById(R.id.progressBar);
 
-        ApiService api = RetrofitClient.getInstance().create(ApiService.class);
+        presenter = new LoginPresenter(this);
 
-        api.getPosts().enqueue(new Callback<List<Post>>() {
-            @Override
-            public void onResponse(Call<List<Post>> call, Response<List<Post>> response) {
-                recyclerView.setAdapter(new PostAdapter(response.body()));
-            }
-
-            @Override
-            public void onFailure(Call<List<Post>> call, Throwable t) {
-                t.printStackTrace();
-            }
+        btnLogin.setOnClickListener(v -> {
+            presenter.login(
+                    edtUser.getText().toString(),
+                    edtPass.getText().toString()
+            );
         });
+    }
+
+    @Override
+    public void showLoading() {
+        progressBar.setVisibility(ProgressBar.VISIBLE);
+    }
+
+    @Override
+    public void hideLoading() {
+        progressBar.setVisibility(ProgressBar.GONE);
+    }
+
+    @Override
+    public void loginSuccess() {
+        Toast.makeText(this, "Đăng nhập thành công", Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    public void loginError(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 }
