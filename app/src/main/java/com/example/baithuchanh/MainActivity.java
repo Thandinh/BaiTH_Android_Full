@@ -1,85 +1,64 @@
 package com.example.baithuchanh;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.os.Bundle;
-import android.os.Handler;
-import android.provider.Settings;
 import android.widget.Button;
-import android.widget.ProgressBar;
 import android.widget.TextView;
-
 import androidx.appcompat.app.AppCompatActivity;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 public class MainActivity extends AppCompatActivity {
 
-    ProgressBar progressBar;
-    TextView txtProgress, txtAirplane;
-    Button btnPlay;
-
-    Handler handler = new Handler();
+    TextView txtResult;
+    Button btnLoad;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Ánh xạ View
-        progressBar = findViewById(R.id.progressBar);
-        txtProgress = findViewById(R.id.txtProgress);
-        txtAirplane = findViewById(R.id.txtAirplane);
-        btnPlay = findViewById(R.id.btnPlay);
+        txtResult = findViewById(R.id.txtResult);
+        btnLoad = findViewById(R.id.btnLoad);
 
-        // Hiển thị trạng thái Airplane Mode ngay khi mở app
-        boolean isOn = Settings.Global.getInt(
-                getContentResolver(),
-                Settings.Global.AIRPLANE_MODE_ON, 0) != 0;
-
-        txtAirplane.setText(isOn ? "Airplane Mode: ON ✈️" : "Airplane Mode: OFF 📡");
-
-        // Bấm Play
-        btnPlay.setOnClickListener(v -> {
-            startService(new Intent(this, MusicService.class));
-            startProgress();
-        });
-
-        // Đăng ký lắng nghe Airplane Mode
-        registerReceiver(airplaneReceiver,
-                new IntentFilter(Intent.ACTION_AIRPLANE_MODE_CHANGED));
+        btnLoad.setOnClickListener(v -> loadData());
     }
 
-    // Cập nhật ProgressBar theo nhạc
-    private void startProgress() {
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                if (MusicService.player != null && MusicService.player.isPlaying()) {
-                    int current = MusicService.player.getCurrentPosition();
-                    int total = MusicService.player.getDuration();
+    private void loadData() {
+        new Thread(() -> {
+            try {
+                URL url = new URL("https://jsonplaceholder.typicode.com/posts");
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("GET");
 
-                    int percent = current * 100 / total;
-                    progressBar.setProgress(percent);
-                    txtProgress.setText(percent + "%");
+                BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(conn.getInputStream()));
+
+                StringBuilder json = new StringBuilder();
+                String line;
+
+                while ((line = reader.readLine()) != null) {
+                    json.append(line);
                 }
-                handler.postDelayed(this, 500);
+
+                reader.close();
+
+                // Parse JSON
+                JSONArray array = new JSONArray(json.toString());
+                JSONObject firstPost = array.getJSONObject(0);
+                String title = firstPost.getString("title");
+
+                runOnUiThread(() -> txtResult.setText("First post title:\n" + title));
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                runOnUiThread(() -> txtResult.setText("Error: " + e.getMessage()));
             }
-        }, 500);
-    }
-
-    // Broadcast Receiver
-    BroadcastReceiver airplaneReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            boolean isOn = intent.getBooleanExtra("state", false);
-            txtAirplane.setText(isOn ? "Airplane Mode: ON ✈️" : "Airplane Mode: OFF 📡");
-        }
-    };
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        unregisterReceiver(airplaneReceiver);
+        }).start();
     }
 }

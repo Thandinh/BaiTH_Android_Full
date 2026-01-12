@@ -2,47 +2,19 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:background="#FAFAFA">
-
-    <TextView
-        android:id="@+id/txtTitle"
-        android:text="🎵 Music Player"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
-
-    <TextView
-        android:id="@+id/txtAirplane"
-        android:text="Airplane Mode: Unknown"
-        android:layout_marginTop="12dp"
-        android:textSize="16sp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
-
-    <ProgressBar
-        android:id="@+id/progressBar"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:max="100"
-        android:progress="0"
-        android:layout_marginTop="20dp"/>
-
-    <TextView
-        android:id="@+id/txtProgress"
-        android:text="0%"
-        android:layout_marginTop="8dp"
-        android:textSize="16sp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+    android:padding="24dp">
 
     <Button
-        android:id="@+id/btnPlay"
-        android:text="▶ Play Music"
-        android:layout_marginTop="24dp"
+        android:id="@+id/btnLoad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Load API"/>
+
+    <TextView
+        android:id="@+id/txtResult"
+        android:text="Result here..."
+        android:textSize="18sp"
+        android:layout_marginTop="20dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"/>
-
 </LinearLayout>

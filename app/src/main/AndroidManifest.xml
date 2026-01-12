@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.example.baithuchanh">
 
+    <!-- Quyền Internet để gọi API -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -10,7 +13,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.BaiThucHanh">
 
-        <!-- Main Activity -->
+        <!-- Activity chính -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -19,21 +22,6 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-
-        <!-- Service phát nhạc -->
-        <service
-            android:name=".MusicService"
-            android:exported="false"/>
-
-        <!-- Broadcast Receiver -->
-        <receiver
-            android:name=".MyReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.AIRPLANE_MODE"/>
-            </intent-filter>
-        </receiver>
 
     </application>
 
